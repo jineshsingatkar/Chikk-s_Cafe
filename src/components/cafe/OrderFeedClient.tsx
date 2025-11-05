@@ -43,7 +43,7 @@ export function OrderFeedClient({ initialOrders, menuItems }: OrderFeedClientPro
       
       toast({
         title: `New Order from ${newOrder.tableCode}!`,
-        description: `${newOrder.items.map(i => i.name).join(', ')} - $${newOrder.totalAmount.toFixed(2)}`,
+        description: `${newOrder.items.map(i => i.name).join(', ')} - ₹${newOrder.totalAmount.toFixed(2)}`,
         variant: 'default',
       });
     }, 15000); // Simulate new order every 15 seconds
@@ -79,7 +79,7 @@ export function OrderFeedClient({ initialOrders, menuItems }: OrderFeedClientPro
                     {order.status}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-right">${order.totalAmount.toFixed(2)}</TableCell>
+                <TableCell className="text-right">₹{order.totalAmount.toFixed(2)}</TableCell>
                 <TableCell>{order.items.map(item => `${item.name} (x${item.quantity})`).join(', ')}</TableCell>
               </TableRow>
             ))}

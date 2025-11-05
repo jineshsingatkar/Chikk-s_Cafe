@@ -112,7 +112,7 @@ export function CustomerMenuClient({ menuItems }: CustomerMenuClientProps) {
                               <span>{item.quantity}</span>
                               <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity + 1)}><PlusCircle className="h-4 w-4" /></Button>
                             </TableCell>
-                            <TableCell className="text-right">${(item.price * item.quantity).toFixed(2)}</TableCell>
+                            <TableCell className="text-right">₹{(item.price * item.quantity).toFixed(2)}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
@@ -122,7 +122,7 @@ export function CustomerMenuClient({ menuItems }: CustomerMenuClientProps) {
                     <div className="flex w-full flex-col gap-4">
                       <div className="flex justify-between text-lg font-semibold">
                         <span>Total:</span>
-                        <span>${totalPrice.toFixed(2)}</span>
+                        <span>₹{totalPrice.toFixed(2)}</span>
                       </div>
                       <Button size="lg" onClick={placeOrder} disabled={isPlacingOrder}>
                         {isPlacingOrder ? "Placing Order..." : "Place Order"}
@@ -166,7 +166,7 @@ export function CustomerMenuClient({ menuItems }: CustomerMenuClientProps) {
                     <CardDescription>{item.description}</CardDescription>
                   </CardContent>
                   <CardFooter className="p-4 flex justify-between items-center">
-                    <p className="text-xl font-bold text-primary">${item.price.toFixed(2)}</p>
+                    <p className="text-xl font-bold text-primary">₹{item.price.toFixed(2)}</p>
                     <Button onClick={() => addToCart(item)}>
                       <PlusCircle className="mr-2 h-4 w-4" /> Add to Cart
                     </Button>
